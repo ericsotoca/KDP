@@ -4,12 +4,14 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { DailyEntry, UserGoals, ActiveTab } from './types';
+import { DailyEntry, UserGoals, ActiveTab, ProjectionSnapshot } from './types';
 import { 
   loadStoredEntries, 
   saveStoredEntries, 
   loadStoredGoals, 
   saveStoredGoals, 
+  loadStoredProjectionHistory,
+  saveStoredProjectionHistory,
   generateRealisticDemoData 
 } from './utils/storage';
 import { Header } from './components/Header';
@@ -20,7 +22,7 @@ import { AnalyticsView } from './components/AnalyticsView';
 import { GoalsView } from './components/GoalsView';
 import { BackupView } from './components/BackupView';
 import { ShieldCheck, Sparkles, X, Heart, Zap, CheckCircle2 } from 'lucide-react';
-import { formatCurrency, getMonthNameFr } from './utils/calculations';
+import { formatCurrency, getMonthNameFr, getMonthTrendProjection } from './utils/calculations';
 
 export default function App() {
   const [entries, setEntries] = useState<DailyEntry[]>(() => {
@@ -28,6 +30,35 @@ export default function App() {
   });
 
   const [goals, setGoals] = useState<UserGoals>(() => loadStoredGoals());
+  const [projectionHistory, setProjectionHistory] = useState<ProjectionSnapshot[]>(() => loadStoredProjectionHistory());
+
+  useEffect(() => {
+    if (entries.length === 0) return;
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const prefix = `${year}-${String(month).padStart(2, '0')}`;
+    const monthEntries = entries.filter((entry) => entry.date.startsWith(prefix));
+    if (monthEntries.length === 0) return;
+    const sourceSignature = monthEntries.map((entry) => `${entry.id}:${entry.updatedAt}:${entry.revenue}:${entry.adsCost}`).sort().join('|');
+    const projection = getMonthTrendProjection(entries, year, month);
+    if (!projection.hasEnoughData) return;
+    setProjectionHistory((current) => {
+      if (current.some((snapshot) => snapshot.year === year && snapshot.month === month && snapshot.sourceSignature === sourceSignature)) return current;
+      const snapshot: ProjectionSnapshot = {
+        capturedAt: now.toISOString(), year, month,
+        projectedRevenue: projection.projectedEndRevenue,
+        projectedAds: projection.projectedEndAds,
+        projectedProfit: projection.projectedEndProfit,
+        actualRevenue: projection.currentCumulRevenue,
+        actualAds: projection.currentCumulAds,
+        sourceSignature,
+      };
+      const updated = [...current, snapshot].slice(-120);
+      saveStoredProjectionHistory(updated);
+      return updated;
+    });
+  }, [entries]);
 
   // Le fichier public est la source prioritaire ; LocalStorage sert de secours hors ligne.
   useEffect(() => {
@@ -188,6 +219,8 @@ export default function App() {
   const handleClearAll = () => {
     setEntries([]);
     saveStoredEntries([]);
+    setProjectionHistory([]);
+    saveStoredProjectionHistory([]);
     setEditingEntry(null);
   };
 
@@ -277,6 +310,7 @@ export default function App() {
           <DashboardView
             entries={entries}
             goals={goals}
+            projectionHistory={projectionHistory}
             selectedYear={selectedYear}
             selectedMonth={selectedMonth}
             onSelectYear={setSelectedYear}
