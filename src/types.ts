@@ -11,6 +11,18 @@ export interface DailyEntry {
   isMonthlyTotal?: boolean; // Saisie globale pour le mois entier
 }
 
+export interface ProjectionSnapshot {
+  capturedAt: string;
+  year: number;
+  month: number;
+  projectedRevenue: number;
+  projectedAds: number;
+  projectedProfit: number;
+  actualRevenue: number;
+  actualAds: number;
+  sourceSignature: string;
+}
+
 export interface UserGoals {
   monthlyRevenueGoal: number; // default 1000 €
   monthlyProfitGoal: number; // default 500 €
