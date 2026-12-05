@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { DailyEntry, UserGoals, ActiveTab } from '../types';
+import { DailyEntry, UserGoals, ActiveTab, ProjectionSnapshot } from '../types';
 import { 
   formatCurrency, 
   formatPercent, 
@@ -43,6 +43,7 @@ import {
 interface DashboardViewProps {
   entries: DailyEntry[];
   goals: UserGoals;
+  projectionHistory: ProjectionSnapshot[];
   selectedYear: number;
   selectedMonth: number;
   onSelectYear: (year: number) => void;
@@ -61,6 +62,7 @@ interface DashboardViewProps {
 export const DashboardView: React.FC<DashboardViewProps> = ({
   entries,
   goals,
+  projectionHistory,
   selectedYear,
   selectedMonth,
   onSelectYear,
@@ -75,6 +77,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const yearMetrics = getYearMetrics(entries, selectedYear);
   const dailyPoints = getDailyChartData(entries, selectedYear, selectedMonth);
   const projection: MonthTrendProjection = getMonthTrendProjection(entries, selectedYear, selectedMonth);
+  const monthProjectionHistory = projectionHistory.filter((snapshot) => snapshot.year === selectedYear && snapshot.month === selectedMonth).sort((a, b) => a.capturedAt.localeCompare(b.capturedAt));
+  const projectionValues = monthProjectionHistory.map((snapshot) => snapshot.projectedRevenue);
+  const projectionMin = Math.min(...projectionValues);
+  const projectionRange = Math.max(1, Math.max(...projectionValues) - projectionMin);
+  const projectionLine = projectionValues.map((value, index) => `${projectionValues.length > 1 ? (index / (projectionValues.length - 1)) * 100 : 50},${34 - ((value - projectionMin) / projectionRange) * 28}`).join(' ');
 
   // Month navigation helpers
   const handlePrevMonth = () => {
@@ -596,6 +603,48 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           )}
         </div>
       </div>
+
+      {monthProjectionHistory.length > 0 && (
+        <details className="group rounded-lg border border-slate-200 bg-white/80 px-3 py-2.5 text-xs text-slate-600">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 select-none">
+            <span className="flex items-center gap-2 font-medium text-slate-600">
+              <TrendingUp className="h-3.5 w-3.5 text-slate-400" />
+              Historique des projections
+              <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">{monthProjectionHistory.length}</span>
+            </span>
+            <span className="text-[10px] text-slate-400 group-open:hidden">Afficher</span>
+            <span className="hidden text-[10px] text-slate-400 group-open:inline">Masquer</span>
+          </summary>
+          <div className="mt-3 border-t border-slate-100 pt-3">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <div className="text-[10px] uppercase tracking-wide text-slate-400">Dernière prévision du CA KDP</div>
+                <div className="font-mono-numbers text-base font-semibold text-slate-800">{formatCurrency(monthProjectionHistory[monthProjectionHistory.length - 1].projectedRevenue)}</div>
+              </div>
+              {monthProjectionHistory.length > 1 && (
+                <div className={monthProjectionHistory[monthProjectionHistory.length - 1].projectedRevenue >= monthProjectionHistory[0].projectedRevenue ? "font-mono-numbers text-[11px] font-semibold text-emerald-700" : "font-mono-numbers text-[11px] font-semibold text-rose-700"}>
+                  {monthProjectionHistory[monthProjectionHistory.length - 1].projectedRevenue >= monthProjectionHistory[0].projectedRevenue ? "+" : ""}{formatCurrency(monthProjectionHistory[monthProjectionHistory.length - 1].projectedRevenue - monthProjectionHistory[0].projectedRevenue)} depuis le 1er relevé
+                </div>
+              )}
+            </div>
+            {monthProjectionHistory.length > 1 ? (
+              <div className="mt-2">
+                <svg viewBox="0 0 100 38" className="h-12 w-full overflow-visible" role="img" aria-label="Évolution des projections du chiffre d'affaires KDP">
+                  <line x1="0" y1="34" x2="100" y2="34" stroke="#e2e8f0" strokeWidth="0.7" />
+                  <polyline points={projectionLine} fill="none" stroke="#64748b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="100" cy={34 - ((projectionValues[projectionValues.length - 1] - projectionMin) / projectionRange) * 28} r="2.2" fill="#475569" />
+                </svg>
+                <div className="flex justify-between text-[10px] text-slate-400">
+                  <span>{new Date(monthProjectionHistory[0].capturedAt).toLocaleDateString('fr-FR')}</span>
+                  <span>{new Date(monthProjectionHistory[monthProjectionHistory.length - 1].capturedAt).toLocaleDateString('fr-FR')}</span>
+                </div>
+              </div>
+            ) : (
+              <p className="mt-1 text-[11px] text-slate-400">Première référence enregistrée. La courbe apparaîtra au prochain relevé.</p>
+            )}
+          </div>
+        </details>
+      )}
 
       {/* QUICK 2-NUMBER ENTRY WIDGET FOR THE MONTH */}
       <form
