@@ -43,22 +43,20 @@ export default function App() {
     const sourceSignature = monthEntries.map((entry) => `${entry.id}:${entry.updatedAt}:${entry.revenue}:${entry.adsCost}`).sort().join('|');
     const projection = getMonthTrendProjection(entries, year, month);
     if (!projection.hasEnoughData) return;
-    setProjectionHistory((current) => {
-      if (current.some((snapshot) => snapshot.year === year && snapshot.month === month && snapshot.sourceSignature === sourceSignature)) return current;
-      const snapshot: ProjectionSnapshot = {
-        capturedAt: now.toISOString(), year, month,
-        projectedRevenue: projection.projectedEndRevenue,
-        projectedAds: projection.projectedEndAds,
-        projectedProfit: projection.projectedEndProfit,
-        actualRevenue: projection.currentCumulRevenue,
-        actualAds: projection.currentCumulAds,
-        sourceSignature,
-      };
-      const updated = [...current, snapshot].slice(-120);
-      saveStoredProjectionHistory(updated);
-      return updated;
-    });
-  }, [entries]);
+    if (projectionHistory.some((snapshot) => snapshot.year === year && snapshot.month === month && snapshot.sourceSignature === sourceSignature)) return;
+    const snapshot: ProjectionSnapshot = {
+      capturedAt: now.toISOString(), year, month,
+      projectedRevenue: projection.projectedEndRevenue,
+      projectedAds: projection.projectedEndAds,
+      projectedProfit: projection.projectedEndProfit,
+      actualRevenue: projection.currentCumulRevenue,
+      actualAds: projection.currentCumulAds,
+      sourceSignature,
+    };
+    const updated = [...projectionHistory, snapshot].slice(-120);
+    setProjectionHistory(updated);
+    saveStoredProjectionHistory(updated);
+  }, [entries, projectionHistory]);
 
   // Le fichier public est la source prioritaire ; LocalStorage sert de secours hors ligne.
   useEffect(() => {
