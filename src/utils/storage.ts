@@ -1,4 +1,4 @@
-import { DailyEntry, UserGoals } from '../types';
+import { DailyEntry, UserGoals, ProjectionSnapshot } from '../types';
 
 const STORAGE_KEY_ENTRIES = 'kdp_tracker_entries_v1';
 const STORAGE_KEY_GOALS = 'kdp_tracker_goals_v1';
@@ -306,4 +306,28 @@ export function generateRealisticDemoData(): DailyEntry[] {
 
   // Sort descending
   return entries.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+
+const STORAGE_KEY_PROJECTION_HISTORY = 'kdp_projection_history_v1';
+
+export function loadStoredProjectionHistory(): ProjectionSnapshot[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_PROJECTION_HISTORY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((item: any) => typeof item.capturedAt === 'string' && typeof item.year === 'number' && typeof item.month === 'number' && typeof item.projectedRevenue === 'number' && typeof item.sourceSignature === 'string').slice(-120);
+  } catch (err) {
+    console.error('Failed to load projection history:', err);
+    return [];
+  }
+}
+
+export function saveStoredProjectionHistory(history: ProjectionSnapshot[]): void {
+  try {
+    localStorage.setItem(STORAGE_KEY_PROJECTION_HISTORY, JSON.stringify(history.slice(-120)));
+  } catch (err) {
+    console.error('Failed to save projection history:', err);
+  }
 }
