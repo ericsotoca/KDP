@@ -646,6 +646,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </details>
       )}
 
+      <details className="group rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 select-none">
+          <span>Afficher les autres sections du tableau de bord</span>
+          <span className="text-xs text-blue-600 group-open:hidden">Afficher +</span>
+          <span className="hidden text-xs text-slate-500 group-open:inline">Masquer −</span>
+        </summary>
+        <div className="border-t border-slate-100 p-4 sm:p-5 space-y-6">
       {/* QUICK 2-NUMBER ENTRY WIDGET FOR THE MONTH */}
       <form
         onSubmit={handleQuickSubmit}
@@ -1336,6 +1343,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         )}
       </div>
+
+      </div>
+      </details>
 
       {/* MODAL CALCULATEUR & SIMULATEUR TACOS */}
       <TacosCalculatorModal
