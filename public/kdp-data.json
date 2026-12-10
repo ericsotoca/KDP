@@ -5,13 +5,13 @@
     {
       "id": "monthly-2026-12",
       "date": "2026-12-01",
-      "revenue": 649.93,
-      "adsCost": 69.95,
+      "revenue": 656.19,
+      "adsCost": 71.53,
       "comment": "Saisie globale mensuelle — mise à jour du 10/12/2026",
       "isMonthlyTotal": true,
       "isDemo": false,
       "createdAt": "2026-12-04T17:22:00.000Z",
-      "updatedAt": "2026-12-10T14:48:00.000Z"
+      "updatedAt": "2026-12-10T18:39:00.000Z"
     },
     {
       "id": "monthly-2026-11",
