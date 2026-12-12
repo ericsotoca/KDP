@@ -426,24 +426,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         {/* Date Navigation & 1-Click Sync Controls */}
         <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
-          <button
-            onClick={() => handleDirectAmazonFetch(false)}
-            disabled={isFetchingDirect}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 hover:from-amber-700 hover:to-orange-600 active:scale-[0.98] text-white rounded-lg text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer disabled:opacity-60"
-            title="Aller chercher directement et récupérer les données depuis Amazon Ads ENTITY10NY3ZV74DMDV d'un seul clic"
-          >
-            {isFetchingDirect ? (
-              <>
-                <RotateCw className="w-3.5 h-3.5 animate-spin text-white" />
-                <span>Récupération...</span>
-              </>
-            ) : (
-              <>
-                <Zap className="w-3.5 h-3.5 text-amber-100 fill-amber-100" />
-                <span>⚡ Récupérer Amazon Ads (1 Clic)</span>
-              </>
-            )}
-          </button>
+          
 
           <button
             onClick={() => setIsAmazonSyncModalOpen(true)}
@@ -686,25 +669,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
-            <button
-              type="button"
-              onClick={() => handleDirectAmazonFetch(false)}
-              disabled={isFetchingDirect}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-700 hover:to-orange-600 rounded-md transition-all shadow-2xs cursor-pointer disabled:opacity-60"
-              title="Aller chercher directement les dépenses depuis Amazon Ads (ENTITY10NY3ZV74DMDV) d'un seul clic"
-            >
-              {isFetchingDirect ? (
-                <>
-                  <RotateCw className="w-3.5 h-3.5 animate-spin" />
-                  <span>Récupération...</span>
-                </>
-              ) : (
-                <>
-                  <Zap className="w-3.5 h-3.5 text-amber-100 fill-amber-100" />
-                  <span>⚡ 1 Clic Amazon Ads</span>
-                </>
-              )}
-            </button>
+            
 
             {quickSaved ? (
               <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md flex items-center gap-1 animate-pulse">
@@ -1027,25 +992,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           {/* Boutons d'action : TACoS & Sync Amazon Ads */}
           <div className="mt-3 pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => handleDirectAmazonFetch(false)}
-              disabled={isFetchingDirect}
-              className="flex items-center justify-center gap-1.5 py-1.5 px-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-lg text-xs font-bold transition-all shadow-2xs cursor-pointer disabled:opacity-60"
-              title="Récupérer directement depuis Amazon Ads ENTITY10NY3ZV74DMDV d'un seul clic"
-            >
-              {isFetchingDirect ? (
-                <>
-                  <RotateCw className="w-3.5 h-3.5 animate-spin text-white" />
-                  <span>Récupération...</span>
-                </>
-              ) : (
-                <>
-                  <Zap className="w-3.5 h-3.5 text-amber-100 fill-amber-100" />
-                  <span>1 Clic Ads</span>
-                </>
-              )}
-            </button>
+            
 
             <button
               type="button"
