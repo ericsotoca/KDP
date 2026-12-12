@@ -136,6 +136,77 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const [quickSaved, setQuickSaved] = useState<boolean>(false);
   const [isTacosModalOpen, setIsTacosModalOpen] = useState<boolean>(false);
   const [isAmazonSyncModalOpen, setIsAmazonSyncModalOpen] = useState<boolean>(false);
+  const [isFetchingDirect, setIsFetchingDirect] = useState<boolean>(false);
+  const [directSyncSuccess, setDirectSyncSuccess] = useState<string | null>(null);
+  const [directSyncError, setDirectSyncError] = useState<string | null>(null);
+
+  // 1-Click Direct Fetch directly from the dashboard
+  const handleDirectAmazonFetch = async (simulate: boolean = false) => {
+    setIsFetchingDirect(true);
+    setDirectSyncError(null);
+    setDirectSyncSuccess(null);
+
+    try {
+      const savedEntity = localStorage.getItem('kdp_amazon_entity_id') || 'ENTITY10NY3ZV74DMDV';
+      const savedCookie = localStorage.getItem('kdp_amazon_cookie') || '';
+
+      // If no session cookie is configured and not forced simulate, open modal to configure or test
+      if (!savedCookie.trim() && !simulate) {
+        setIsFetchingDirect(false);
+        setIsAmazonSyncModalOpen(true);
+        return;
+      }
+
+      const response = await fetch('/api/amazon/fetch', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-amazon-cookie': savedCookie.trim(),
+        },
+        body: JSON.stringify({
+          entityId: savedEntity.trim(),
+          year: selectedYear,
+          month: selectedMonth,
+          cookie: savedCookie.trim(),
+          simulate,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        if (data.code === 'AUTH_REQUIRED' || data.code === 'SESSION_EXPIRED') {
+          setIsAmazonSyncModalOpen(true);
+        } else {
+          setDirectSyncError(data.message || 'Erreur lors de la récupération Amazon Ads.');
+          setTimeout(() => setDirectSyncError(null), 6000);
+        }
+        setIsFetchingDirect(false);
+        return;
+      }
+
+      const finalRev = data.revenue != null ? data.revenue : monthMetrics.monthRevenue;
+      const finalAds = data.adsCost != null ? data.adsCost : monthMetrics.monthAds;
+
+      if (onSaveMonthlySummary) {
+        onSaveMonthlySummary(selectedYear, selectedMonth, finalRev, finalAds);
+      }
+      setQuickRevenue(finalRev.toString());
+      setQuickAds(finalAds.toString());
+
+      setDirectSyncSuccess(
+        `Synchronisé en 1 Clic ! Dépenses Ads : ${formatCurrency(finalAds)} · CA KDP : ${formatCurrency(finalRev)}`
+      );
+      setTimeout(() => setDirectSyncSuccess(null), 6000);
+
+    } catch (err: any) {
+      setDirectSyncError(`Erreur de connexion : ${err.message}`);
+      setTimeout(() => setDirectSyncError(null), 6000);
+    } finally {
+      setIsFetchingDirect(false);
+    }
+  };
+
   // Extraction automatique du chiffre après "Coût total" ou redevances
   const handleExtractFromText = (text: string): boolean => {
     if (!text || !text.trim()) return false;
@@ -353,8 +424,27 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
         </div>
 
-        {/* Date Navigation */}
+        {/* Date Navigation & 1-Click Sync Controls */}
         <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+          <button
+            onClick={() => handleDirectAmazonFetch(false)}
+            disabled={isFetchingDirect}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 hover:from-amber-700 hover:to-orange-600 active:scale-[0.98] text-white rounded-lg text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer disabled:opacity-60"
+            title="Aller chercher directement et récupérer les données depuis Amazon Ads ENTITY10NY3ZV74DMDV d'un seul clic"
+          >
+            {isFetchingDirect ? (
+              <>
+                <RotateCw className="w-3.5 h-3.5 animate-spin text-white" />
+                <span>Récupération...</span>
+              </>
+            ) : (
+              <>
+                <Zap className="w-3.5 h-3.5 text-amber-100 fill-amber-100" />
+                <span>⚡ Récupérer Amazon Ads (1 Clic)</span>
+              </>
+            )}
+          </button>
+
           <button
             onClick={() => setIsAmazonSyncModalOpen(true)}
             className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg border border-slate-200 transition-colors cursor-pointer"
@@ -596,6 +686,26 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
+            <button
+              type="button"
+              onClick={() => handleDirectAmazonFetch(false)}
+              disabled={isFetchingDirect}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-700 hover:to-orange-600 rounded-md transition-all shadow-2xs cursor-pointer disabled:opacity-60"
+              title="Aller chercher directement les dépenses depuis Amazon Ads (ENTITY10NY3ZV74DMDV) d'un seul clic"
+            >
+              {isFetchingDirect ? (
+                <>
+                  <RotateCw className="w-3.5 h-3.5 animate-spin" />
+                  <span>Récupération...</span>
+                </>
+              ) : (
+                <>
+                  <Zap className="w-3.5 h-3.5 text-amber-100 fill-amber-100" />
+                  <span>⚡ 1 Clic Amazon Ads</span>
+                </>
+              )}
+            </button>
+
             {quickSaved ? (
               <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md flex items-center gap-1 animate-pulse">
                 <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -915,8 +1025,28 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
 
-          {/* Calculateur TACoS */}
-          <div className="mt-3 pt-2 border-t border-slate-100">
+          {/* Boutons d'action : TACoS & Sync Amazon Ads */}
+          <div className="mt-3 pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => handleDirectAmazonFetch(false)}
+              disabled={isFetchingDirect}
+              className="flex items-center justify-center gap-1.5 py-1.5 px-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-lg text-xs font-bold transition-all shadow-2xs cursor-pointer disabled:opacity-60"
+              title="Récupérer directement depuis Amazon Ads ENTITY10NY3ZV74DMDV d'un seul clic"
+            >
+              {isFetchingDirect ? (
+                <>
+                  <RotateCw className="w-3.5 h-3.5 animate-spin text-white" />
+                  <span>Récupération...</span>
+                </>
+              ) : (
+                <>
+                  <Zap className="w-3.5 h-3.5 text-amber-100 fill-amber-100" />
+                  <span>1 Clic Ads</span>
+                </>
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => setIsTacosModalOpen(true)}
