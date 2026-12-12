@@ -487,6 +487,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       </div>
 
+      {/* RAPPEL DES DEUX MONTANTS SAISIS — VISIBLE IMMÉDIATEMENT SOUS LE SÉLECTEUR DE MOIS */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="bg-white rounded-xl border border-blue-200 p-3 sm:p-4 shadow-xs">
+          <div className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">CA KDP saisi ce mois</div>
+          <div className="mt-1 text-xl sm:text-2xl font-bold font-mono-numbers text-blue-700">{formatCurrency(monthMetrics.monthRevenue)}</div>
+        </div>
+        <div className="bg-white rounded-xl border border-amber-200 p-3 sm:p-4 shadow-xs">
+          <div className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">Publicité Amazon Ads saisie</div>
+          <div className="mt-1 text-xl sm:text-2xl font-bold font-mono-numbers text-amber-600">{formatCurrency(monthMetrics.monthAds)}</div>
+        </div>
+      </div>
+
       {/* SECTION HÉROS : BÉNÉFICE NET PROJETÉ (AFFICHÉ EN HAUT DE PAGE DÈS QUE POSSIBLE) */}
       <div
         className={`rounded-xl border p-5 shadow-xs transition-all ${
