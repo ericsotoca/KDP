@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-17",
   "entries": [
     {
       "id": "monthly-2026-12",
       "date": "2026-12-01",
-      "revenue": 1167.08,
-      "adsCost": 172.43,
-      "comment": "Saisie globale mensuelle — mise à jour du 15/12/2026",
+      "revenue": 1296.13,
+      "adsCost": 218.69,
+      "comment": "Saisie globale mensuelle — mise à jour du 17/12/2026",
       "isMonthlyTotal": true,
       "isDemo": false,
       "createdAt": "2026-12-04T17:22:00.000Z",
-      "updatedAt": "2026-12-15T16:18:00.000Z"
+      "updatedAt": "2026-12-17T09:43:00.000Z"
     },
     {
       "id": "monthly-2026-11",
