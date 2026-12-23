@@ -1,28 +1,187 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --kdp-yellow: #f2e900;
+    --kdp-red: #e52d12;
+    --kdp-red-dark: #b91f0b;
+    --kdp-green: #078344;
+    --kdp-blue-pale: #e3edf1;
+    --kdp-blue-border: #b7cbd3;
+    --kdp-amber: #bd571b;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--kdp-yellow);
   }
-  
+
   .font-mono-numbers {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Custom scrollbars for data tables */
+/* Identité visuelle inspirée de la capture : jaune, rouge, vert et bleu très clair. */
+#root > .min-h-screen {
+  background: var(--kdp-yellow);
+}
+
+#root header.sticky {
+  background: var(--kdp-red);
+  border-color: var(--kdp-red-dark);
+  color: #fff;
+  box-shadow: 0 3px 0 rgb(185 31 11 / 18%);
+}
+
+#root header .bg-blue-600 {
+  background: var(--kdp-yellow);
+  color: var(--kdp-red-dark);
+  box-shadow: none;
+}
+
+#root header .text-slate-900,
+#root header .text-slate-600,
+#root header .text-slate-500 {
+  color: #fff;
+}
+
+#root header button:hover {
+  filter: brightness(1.04);
+}
+
+#root header nav button[class*="bg-blue-50"] {
+  background: var(--kdp-yellow);
+  color: var(--kdp-red-dark);
+}
+
+#root header nav button:not([class*="bg-blue-50"]) {
+  color: rgb(255 255 255 / 90%);
+}
+
+#root header nav button:not([class*="bg-blue-50"]):hover,
+#root header .lg\\:hidden {
+  background: var(--kdp-red-dark);
+  color: #fff;
+}
+
+#root header > div > div > div:last-child > button:first-child {
+  background: var(--kdp-yellow);
+  color: var(--kdp-red-dark);
+  border: 1px solid rgb(255 255 255 / 45%);
+}
+
+#root header .lg\\:hidden.border-t {
+  background: var(--kdp-red);
+  border-color: var(--kdp-red-dark);
+}
+
+#root main {
+  color: #26343a;
+}
+
+#root main .bg-white,
+#root main .bg-white\\/80,
+#root main .bg-white\\/90,
+#root main .bg-white\\/95 {
+  background-color: var(--kdp-blue-pale);
+}
+
+#root main [class*="border-slate-200"],
+#root main [class*="border-blue-200"],
+#root main [class*="border-amber-200"] {
+  border-color: var(--kdp-blue-border);
+}
+
+#root main .text-blue-600,
+#root main .text-blue-700,
+#root main .text-blue-800,
+#root main .text-blue-900 {
+  color: var(--kdp-red);
+}
+
+#root main .bg-blue-600,
+#root main .bg-blue-700,
+#root main .bg-blue-800 {
+  background-color: var(--kdp-red);
+  color: #fff;
+}
+
+#root main .bg-blue-50,
+#root main .bg-blue-50\\/80,
+#root main .bg-blue-100 {
+  background-color: rgb(229 45 18 / 9%);
+}
+
+#root main .border-blue-200,
+#root main .border-blue-300 {
+  border-color: rgb(229 45 18 / 35%);
+}
+
+#root main .text-amber-600,
+#root main .text-amber-700,
+#root main .text-amber-800,
+#root main .text-amber-900 {
+  color: var(--kdp-amber);
+}
+
+#root main .bg-amber-50,
+#root main .bg-amber-100 {
+  background-color: rgb(242 233 0 / 24%);
+}
+
+#root main .border-amber-200,
+#root main .border-amber-300 {
+  border-color: rgb(189 87 27 / 32%);
+}
+
+#root main .bg-emerald-600 {
+  background-color: var(--kdp-green);
+}
+
+#root main .text-emerald-600,
+#root main .text-emerald-700,
+#root main .text-emerald-800,
+#root main .text-emerald-900 {
+  color: var(--kdp-green);
+}
+
+#root main input,
+#root main select,
+#root main textarea {
+  background-color: #fff;
+  border-color: var(--kdp-blue-border);
+}
+
+#root main input:focus,
+#root main select:focus,
+#root main textarea:focus {
+  outline-color: var(--kdp-red);
+  --tw-ring-color: var(--kdp-red);
+}
+
+#root footer {
+  background: var(--kdp-blue-pale);
+  border-color: var(--kdp-blue-border);
+}
+
+#root footer .text-slate-800 {
+  color: var(--kdp-red-dark);
+}
+
+/* Barres de défilement */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #e3edf1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #b7cbd3;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #8caab5;
 }
