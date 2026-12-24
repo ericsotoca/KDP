@@ -16,13 +16,11 @@ import {
 interface HeaderProps {
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
-  onOpenNewEntry: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   setActiveTab,
-  onOpenNewEntry,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -86,18 +84,6 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Zone 3: Primary Action & Quick Controls */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Main Action Button */}
-            <button
-              onClick={() => {
-                onOpenNewEntry();
-                setActiveTab('entry');
-              }}
-              className="flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-lg shadow-xs hover:shadow-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <PlusCircle className="w-4 h-4" />
-              <span>Saisir / Actualiser</span>
-            </button>
-
             {/* Mobile Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
