@@ -409,7 +409,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900 tracking-tight">
+              <h2 className="text-xl font-bold text-slate-900 tracking-tight whitespace-nowrap">
                 {getMonthNameFr(selectedMonth)} {selectedYear}
               </h2>
               {isCurrentMonth && (
@@ -418,7 +418,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5 whitespace-nowrap">
               Suivi KDP & Ads
             </p>
           </div>
@@ -473,7 +473,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* RAPPEL DES DEUX MONTANTS SAISIS — VISIBLE IMMÉDIATEMENT SOUS LE SÉLECTEUR DE MOIS */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4">
         <div className="bg-white rounded-xl border border-blue-200 p-3 sm:p-4 shadow-xs">
-          <div className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">CA KDP du mois</div>
+          <div className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider whitespace-nowrap">CA KDP du mois</div>
           <div className="mt-1 text-xl sm:text-2xl font-bold font-mono-numbers text-blue-700">{formatCurrency(monthMetrics.monthRevenue)}</div>
         </div>
         <div className="bg-white rounded-xl border border-amber-200 p-3 sm:p-4 shadow-xs">
@@ -497,11 +497,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <Sparkles className="w-3 h-3 shrink-0" />
                 <span className="whitespace-nowrap">Net projeté après Ads & cotisations</span>
               </span>
-              <span className="text-xs font-semibold text-slate-700">
-                Fin {getMonthNameFr(selectedMonth)} {selectedYear})
+              <span className="text-xs font-semibold text-slate-700 whitespace-nowrap">
+                Fin : {getMonthNameFr(selectedMonth)} {selectedYear}
               </span>
               {projection.hasEnoughData ? (
-                <span className="text-[11px] font-medium text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-md border border-emerald-200">
+                <span className="text-[11px] font-medium text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-md border border-emerald-200 whitespace-nowrap">
                   {projection.cutoffDay} j saisis · {projection.daysRemaining} restants
                 </span>
               ) : null}
@@ -532,8 +532,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     Projection dès 3 jours saisis.
                   </p>
                   <p className="text-slate-500 text-[11px] mt-0.5">
-                    Actuellement {projection.entryCount} / 3 jours enregistrés. Encore{' '}
-                    <strong>{Math.max(1, 3 - projection.entryCount)} saisie{3 - projection.entryCount > 1 ? 's' : ''}</strong> pour afficher automatiquement votre bénéfice net prévisionnel de fin de mois.
+                    {projection.entryCount}/3 jours · Encore {Math.max(1, 3 - projection.entryCount)} pour activer la prévision.
                   </p>
                 </div>
               </div>
@@ -929,13 +928,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
             
             <div className="mt-2 flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
-              <span>Moyenne quotidienne :</span>
+              <span>Moyenne / j :</span>
               <span className="font-mono-numbers font-medium text-slate-700">
                 {formatCurrency(monthMetrics.dailyAverageRevenue)} / j
               </span>
             </div>
             <div className="flex items-center justify-between text-xs text-slate-500 mt-1">
-              <span>Ventes totales :</span>
+              <span>Ventes :</span>
               <span className="font-mono-numbers font-medium text-slate-700">
                 {monthMetrics.monthBooks} livres
               </span>
@@ -973,7 +972,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 {/* Badge de diagnostic de santé du TACoS */}
                 {monthMetrics.monthAds > 0 && monthMetrics.monthRevenue > 0 && (
                   <div className="flex items-center justify-between text-[11px] pt-0.5">
-                    <span className="text-slate-400">Santé KDP :</span>
+                    <span className="text-slate-400">Statut :</span>
                     <span className={`px-2 py-0.5 rounded-md font-semibold border text-[10px] ${tacosDiagnostic.badgeClass}`}>
                       {tacosDiagnostic.shortLabel}
                     </span>
@@ -981,7 +980,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 )}
 
                 <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
-                  <span>ROAS (Retour pub) :</span>
+                  <span>ROAS :</span>
                   <span className="font-mono-numbers font-medium text-slate-700">
                     {monthMetrics.roas > 0 ? `${monthMetrics.roas.toFixed(2)}x` : '—'}
                   </span>
@@ -1033,7 +1032,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-bold text-emerald-900 flex items-center gap-1">
                     <Sparkles className="w-3 h-3 text-emerald-600" />
-                    <span>Projeté fin de mois :</span>
+                    <span>Prévu fin de mois :</span>
                   </span>
                   <span className={`font-mono-numbers font-bold text-xs ${
                     projectedNetAfterAdsAndSocial >= 0 ? 'text-emerald-700' : 'text-rose-700'
@@ -1042,14 +1041,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-[10px] text-emerald-700/90 mt-0.5">
-                  <span>Cotisations projetées : {formatCurrency(projectedSocialContributions)}</span>
+                  <span>Cotis. prévues : {formatCurrency(projectedSocialContributions)}</span>
                   <span>Marge nette proj. : {formatPercent(projection.projectedEndRevenue > 0 ? (projectedNetAfterAdsAndSocial / projection.projectedEndRevenue) * 100 : 0)}</span>
                 </div>
               </div>
             ) : null}
 
             <div className="mt-2 flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
-              <span>Cotisations sociales estimées :</span>
+              <span>Cotisations :</span>
               <span className="font-mono-numbers font-bold text-slate-800">
                 {formatCurrency(monthSocialContributions)}
               </span>
@@ -1124,7 +1123,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <span>
                   {monthMetrics.monthRevenue >= goals.monthlyRevenueGoal
                     ? '🎉 Objectif CA atteint !'
-                    : `Reste ${formatCurrency(Math.max(0, goals.monthlyRevenueGoal - monthMetrics.monthRevenue))} pour l'objectif`}
+                    : `Manque ${formatCurrency(Math.max(0, goals.monthlyRevenueGoal - monthMetrics.monthRevenue))}`}
                 </span>
                 <span>Cible : {formatCurrency(goals.monthlyRevenueGoal)}</span>
               </div>
@@ -1152,8 +1151,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div className="flex justify-between items-center text-[11px] text-slate-500 mt-1">
                 <span>
                   {monthMetrics.monthProfit >= goals.monthlyProfitGoal
-                    ? '🏆 Objectif Bénéfice dépassé !'
-                    : `Reste ${formatCurrency(Math.max(0, goals.monthlyProfitGoal - monthMetrics.monthProfit))} pour atteindre la cible`}
+                    ? '🏆 Objectif net dépassé !'
+                    : `Manque ${formatCurrency(Math.max(0, goals.monthlyProfitGoal - monthMetrics.monthProfit))}`}
                 </span>
                 <span>Cible : {formatCurrency(goals.monthlyProfitGoal)}</span>
               </div>
@@ -1218,7 +1217,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Saisies · {getMonthNameFr(selectedMonth)}
             </h3>
             <p className="text-xs text-slate-500">
-              Dernières données saisies
+              Données récentes
             </p>
           </div>
           <button
