@@ -299,7 +299,6 @@ export default function App() {
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        onOpenNewEntry={() => setEditingEntry(null)}
       />
 
       {/* Main Content Area */}
