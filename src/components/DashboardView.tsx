@@ -477,7 +477,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="mt-1 text-xl sm:text-2xl font-bold font-mono-numbers text-blue-700">{formatCurrency(monthMetrics.monthRevenue)}</div>
         </div>
         <div className="bg-white rounded-xl border border-amber-200 p-3 sm:p-4 shadow-xs">
-          <div className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider">Ads du mois</div>
+          <div className="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase tracking-wider whitespace-nowrap">Ads du mois</div>
           <div className="mt-1 text-xl sm:text-2xl font-bold font-mono-numbers text-amber-600">{formatCurrency(monthMetrics.monthAds)}</div>
         </div>
       </div>
@@ -916,7 +916,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs transition-shadow hover:shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              CA du mois (KDP)
+              CA KDP
             </span>
             <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
               <TrendingUp className="w-4 h-4" />
@@ -947,7 +947,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                Publicité & TACoS
+                Ads & TACoS
               </span>
               <span className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
                 <Megaphone className="w-4 h-4" />
@@ -961,7 +961,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div className="mt-2 pt-2 border-t border-slate-100 space-y-1">
                 {/* TACoS Réel avec son ratio et badge */}
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-700">TACoS Réel :</span>
+                  <span className="font-semibold text-slate-700">TACoS :</span>
                   <div className="flex items-center gap-1.5">
                     <span className="font-mono-numbers font-bold text-amber-700 text-sm">
                       {monthMetrics.monthRevenue > 0 ? `${monthMetrics.tacos.toFixed(1)} %` : '—'}
