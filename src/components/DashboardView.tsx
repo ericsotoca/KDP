@@ -484,7 +484,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* SECTION HÉROS : BÉNÉFICE NET PROJETÉ (AFFICHÉ EN HAUT DE PAGE DÈS QUE POSSIBLE) */}
       <div
-        className={`rounded-xl border p-5 shadow-xs transition-all ${
+        className={`rounded-xl border p-3 sm:p-4 shadow-xs transition-all ${
           projection.hasEnoughData
             ? 'bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-white border-emerald-300 ring-2 ring-emerald-500/15'
             : 'bg-white border-slate-200'
@@ -493,9 +493,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Disponible projeté après publicité et cotisations</span>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shadow-2xs whitespace-nowrap">
+                <Sparkles className="w-3 h-3 shrink-0" />
+                <span className="whitespace-nowrap">Disponible projeté après publicité et cotisations</span>
               </span>
               <span className="text-xs font-semibold text-slate-700">
                 Fin de mois ({getMonthNameFr(selectedMonth)} {selectedYear})
