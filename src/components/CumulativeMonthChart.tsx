@@ -116,7 +116,7 @@ export const CumulativeMonthChart: React.FC<CumulativeMonthChartProps> = ({
               <div className="flex justify-between items-center text-blue-700 font-semibold">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-blue-600 inline-block" />
-                  CA KDP Réel :
+                  CA KDP :
                 </span>
                 <span className="font-mono-numbers">{formatCurrency(trendRev)}</span>
               </div>
@@ -279,7 +279,7 @@ export const CumulativeMonthChart: React.FC<CumulativeMonthChartProps> = ({
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white border border-slate-200 rounded-lg shadow-2xs">
             <span className={`w-2.5 h-2.5 rounded-full inline-block ${monthProfit >= 0 ? 'bg-emerald-600' : 'bg-rose-600'}`} />
             <span>
-              <strong>Bénéfice Net :</strong>{' '}
+              <strong>Net :</strong>{' '}
               <span className={`font-mono-numbers font-bold ${monthProfit >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
                 {formatCurrency(monthProfit)}
               </span>
@@ -447,13 +447,13 @@ export const CumulativeMonthChart: React.FC<CumulativeMonthChartProps> = ({
                 <Sparkles className="w-4 h-4" />
               </span>
               <div>
-                <h4 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                <h4 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2 whitespace-nowrap">
                   <span>Prévision fin de mois</span>
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
-                    {projection.entryCount} jours saisis
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 whitespace-nowrap">
+                    {projection.entryCount}/3 j
                   </span>
                 </h4>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 whitespace-nowrap">
                   Prévision au {projection.daysInMonth} · {projection.daysRemaining} j restants
                 </p>
               </div>
@@ -461,14 +461,14 @@ export const CumulativeMonthChart: React.FC<CumulativeMonthChartProps> = ({
 
             <div className="text-xs font-medium text-slate-500 flex items-center gap-1.5 self-start sm:self-auto bg-white px-2.5 py-1 rounded-lg border border-slate-200">
               <Clock className="w-3.5 h-3.5 text-slate-400" />
-              <span>Dernière saisie : J{projection.cutoffDay}/{projection.daysInMonth}</span>
+              <span>Saisie : J{projection.cutoffDay}/{projection.daysInMonth}</span>
             </div>
           </div>
 
           {/* Grille des indicateurs prévisionnels */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             
-            {/* 1. Bénéfice Net Projeté Fin de Mois */}
+            {/* 1. Net projeté Fin de Mois */}
             <div className="bg-white p-3.5 rounded-xl border border-emerald-200 shadow-2xs space-y-1">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-emerald-900 uppercase tracking-wider whitespace-nowrap">
@@ -591,7 +591,7 @@ export const CumulativeMonthChart: React.FC<CumulativeMonthChartProps> = ({
                     <p className="text-[10px] text-slate-500 mt-0.5">
                       {projection.projectedEndRevenue >= goals.monthlyRevenueGoal
                         ? '🎯 Objectif CA dépassé !'
-                        : `Manque environ ${formatCurrency(goals.monthlyRevenueGoal - projection.projectedEndRevenue)} pour atteindre la cible`}
+                        : `Manque ${formatCurrency(goals.monthlyRevenueGoal - projection.projectedEndRevenue)}`}
                     </p>
                   </div>
                 )}
@@ -618,7 +618,7 @@ export const CumulativeMonthChart: React.FC<CumulativeMonthChartProps> = ({
                     <p className="text-[10px] text-slate-500 mt-0.5">
                       {projection.projectedEndProfit >= goals.monthlyProfitGoal
                         ? '🏆 Objectif net dépassé !'
-                        : `Manque environ ${formatCurrency(Math.max(0, goals.monthlyProfitGoal - projection.projectedEndProfit))} pour la cible`}
+                        : `Manque ${formatCurrency(Math.max(0, goals.monthlyProfitGoal - projection.projectedEndProfit))}`}
                     </p>
                   </div>
                 )}
@@ -640,7 +640,7 @@ export const CumulativeMonthChart: React.FC<CumulativeMonthChartProps> = ({
                   Débloquez la tendance · {monthName}
                 </h4>
                 <p className="text-slate-500 mt-0.5">
-                  Dès <strong>3 saisies</strong>, affichez la tendance KDP, Ads et net.
+                  Dès <strong>3 saisies</strong> : tendance KDP, Ads et net.
                 </p>
               </div>
             </div>
