@@ -23,11 +23,8 @@ import {
   TrendingDown, 
   DollarSign, 
   Megaphone, 
-  Calendar, 
   Target, 
   ArrowRight, 
-  ChevronLeft, 
-  ChevronRight, 
   Clock,
   RotateCw,
   Check,
@@ -83,31 +80,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const projectionRange = Math.max(1, Math.max(...projectionValues) - projectionMin);
   const projectionLine = projectionValues.map((value, index) => `${projectionValues.length > 1 ? (index / (projectionValues.length - 1)) * 100 : 50},${34 - ((value - projectionMin) / projectionRange) * 28}`).join(' ');
 
-  // Month navigation helpers
-  const handlePrevMonth = () => {
-    if (selectedMonth === 1) {
-      onSelectMonth(12);
-      onSelectYear(selectedYear - 1);
-    } else {
-      onSelectMonth(selectedMonth - 1);
-    }
-  };
-
-  const handleNextMonth = () => {
-    if (selectedMonth === 12) {
-      onSelectMonth(1);
-      onSelectYear(selectedYear + 1);
-    } else {
-      onSelectMonth(selectedMonth + 1);
-    }
-  };
-
-  const handleCurrentMonth = () => {
-    const now = new Date();
-    onSelectYear(now.getFullYear());
-    onSelectMonth(now.getMonth() + 1);
-  };
-
   // Goals progress calculation
   const revenueGoalPct = Math.min(
     100,
@@ -125,10 +97,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     .sort((a, b) => b.date.localeCompare(a.date));
 
   const recentEntries = monthEntries.slice(0, 5);
-
-  const isCurrentMonth = 
-    new Date().getFullYear() === selectedYear && 
-    new Date().getMonth() + 1 === selectedMonth;
 
   // Quick 2-number state for dashboard (Revenue & Ads)
   const [quickRevenue, setQuickRevenue] = useState<string>('');
@@ -401,73 +369,44 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
       )}
 
-      {/* Month Selector & Context Bar */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-            <Calendar className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900 tracking-tight whitespace-nowrap">
-                {getMonthNameFr(selectedMonth)} {selectedYear}
-              </h2>
-              {isCurrentMonth && (
-                <span className="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200/60">
-                  En cours
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-slate-500 mt-0.5 whitespace-nowrap">
-              Suivi KDP & Ads
-            </p>
-          </div>
-        </div>
-
-        {/* Date Navigation & 1-Click Sync Controls */}
-        <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
-          
-
-          <button
-            onClick={() => setIsAmazonSyncModalOpen(true)}
-            className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg border border-slate-200 transition-colors cursor-pointer"
-            title="Options de synchronisation et réglages du compte"
-            aria-label="Options de synchronisation"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-          </button>
-
-          {!isCurrentMonth && (
-            <button
-              onClick={handleCurrentMonth}
-              className="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors border border-slate-200 cursor-pointer"
-            >
-              Mois actuel
-            </button>
+      {/* Sélecteur unique du mois */}
+      <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-xs">
+        <select
+          value={`${selectedYear}-${String(selectedMonth).padStart(2, '0')}`}
+          onChange={(event) => {
+            const [year, month] = event.target.value.split('-').map(Number);
+            onSelectYear(year);
+            onSelectMonth(month);
+          }}
+          aria-label="Choisir le mois"
+          className="w-full appearance-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-base font-semibold text-slate-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+        >
+          {Array.from(
+            {
+              length:
+                Math.max(new Date().getFullYear() + 1, selectedYear) -
+                Math.min(
+                  selectedYear,
+                  ...entries.map((entry) => Number(entry.date.slice(0, 4)))
+                ) + 1,
+            },
+            (_, index) =>
+              Math.min(
+                selectedYear,
+                ...entries.map((entry) => Number(entry.date.slice(0, 4)))
+              ) + index
+          ).flatMap((year) =>
+            Array.from({ length: 12 }, (_, index) => {
+              const month = index + 1;
+              const value = `${year}-${String(month).padStart(2, '0')}`;
+              return (
+                <option key={value} value={value}>
+                  {getMonthNameFr(month)} {year}
+                </option>
+              );
+            })
           )}
-
-          <div className="flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200">
-            <button
-              onClick={handlePrevMonth}
-              className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-white rounded-md transition-all cursor-pointer"
-              title="Mois précédent"
-              aria-label="Mois précédent"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <span className="px-3 text-xs font-semibold text-slate-700 min-w-28 text-center">
-              {getMonthNameFr(selectedMonth).slice(0, 4)}. {selectedYear}
-            </span>
-            <button
-              onClick={handleNextMonth}
-              className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-white rounded-md transition-all cursor-pointer"
-              title="Mois suivant"
-              aria-label="Mois suivant"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        </select>
       </div>
 
       {/* RAPPEL DES DEUX MONTANTS SAISIS — VISIBLE IMMÉDIATEMENT SOUS LE SÉLECTEUR DE MOIS */}
